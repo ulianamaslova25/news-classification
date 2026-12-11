@@ -1,0 +1,10 @@
+{
+  "winner": "logistic_regression",
+  "classes": [
+    "культура",
+    "политика",
+    "спорт",
+    "технологии"
+  ],
+  "model_sha256": "079473add9312c72ca19dd303682c9b48acb1968b56f2d69fc250545e285ad4c"
+}

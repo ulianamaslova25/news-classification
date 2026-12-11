@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Классификация новостей</title>
+    <style>
+        body { font: 18px sans-serif; max-width: 620px; margin: 8vh auto; padding: 22px; background: #1e1e1e; color: #d4d4d4; }
+        textarea { width: 100%; height: 120px; padding: 10px; font-size: 16px; background: #252526; color: #fff; border: 1px solid #444; border-radius: 4px; margin-top: 10px; }
+        button { padding: 10px 18px; margin-top: 12px; font-size: 16px; background: #0e639c; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #1177bb; }
+        #result { font-weight: bold; margin-top: 20px; color: #4ec9b0; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Определите категорию новости</h1>
+    <form id="form">
+        <label for="news_text">Введите текст новости:</label><br>
+        <textarea id="news_text" name="text" placeholder="Введите текст здесь..." required></textarea><br>
+        <button type="submit">Определить категорию</button>
+    </form>
+    <p id="result" role="status"></p>
+
+    <script>
+        const form = document.getElementById("form");
+        const result = document.getElementById("result");
+
+        form.onsubmit = async event => {
+            event.preventDefault();
+            result.textContent = "Обработка...";
+            
+            try {
+                const formData = new FormData(form);
+                const response = await fetch("/predict", { method: "POST", body: formData });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    result.textContent = "Категория: " + data.label;
+                } else {
+                    result.textContent = "Ошибка: " + data.detail;
+                }
+            } catch {
+                result.textContent = "Сервер недоступен";
+            }
+        };
+    </script>
+</body>
+</html>
